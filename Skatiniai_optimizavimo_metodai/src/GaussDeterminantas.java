@@ -8,30 +8,24 @@ public class GaussDeterminantas {
         int swapCount = 0;
 
         for (int i = 0; i < n; i++) {
-            // Surandame pivot elementą (didžiausias absoliutus) eilutė i
             int maxRow = i;
             for (int k = i + 1; k < n; k++) {
                 if (Math.abs(matrix[k][i]) > Math.abs(matrix[maxRow][i])) {
                     maxRow = k;
                 }
             }
-
-            // Jei pivot elementas yra 0, determinantas = 0
             if (matrix[maxRow][i] == 0) return 0;
 
-            // Eilučių keitimas
             if (i != maxRow) {
                 double[] temp = matrix[i];
                 matrix[i] = matrix[maxRow];
                 matrix[maxRow] = temp;
                 swapCount++;
             }
-
-            // Eliminuojame elementus žemiau pivot
             for (int k = i + 1; k < n; k++) {
                 double factor = matrix[k][i] / matrix[i][i];
                 for (int j = i; j < n; j++) {
-                    matrix[k][j] -= factor * matrix[i][j];
+                    matrix[k][j] = matrix[k][j] - factor * matrix[i][j];
                 }
             }
         }
